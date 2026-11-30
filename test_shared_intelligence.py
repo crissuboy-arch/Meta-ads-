@@ -183,3 +183,31 @@ def test_duplicate_runs_are_rejected_before_second_inference(setup):
     p=c.post(f'/api/intelligence/conversations/{cid}/prepare',json={'message':'Review','provider':'hosted'}).json()
     assert c.post('/api/intelligence/turns/'+p['turn_id']+'/run').status_code==200
     assert c.post('/api/intelligence/turns/'+p['turn_id']+'/run').status_code==409
+
+
+def test_existing_http_mcp_transport_exposes_only_authorized_business_context(setup,monkeypatch):
+    c,hub,_=setup;bid,_=create(c)
+    key='mk_'+'a'*32;other='mk_'+'b'*32
+    monkeypatch.setattr(app_core,'_mcp_key_email',lambda value:'owner@example.test' if value==key else 'other@example.test')
+    monkeypatch.setattr(app_core,'_buyer_is_active',lambda email:True)
+    def rpc(endpoint,name,args):
+        return c.post('/mcp/'+endpoint,json={'jsonrpc':'2.0','id':1,'method':'tools/call',
+            'params':{'name':name,'arguments':args}})
+    result=rpc(key,'business_list',{}).json()['result']
+    assert bid in str(result)
+    result=rpc(other,'business_list',{}).json()['result']
+    assert bid not in str(result)
+    forbidden=rpc(other,'business_context_read',{'business_id':bid,'agent':si.AGENTS[0]}).json()['result']
+    assert forbidden['isError'] is True
+    own=rpc(key,'business_context_read',{'business_id':bid,'agent':si.AGENTS[0]}).json()['result']
+    assert not own.get('isError')
+    listed=c.post('/mcp/'+key,json={'jsonrpc':'2.0','id':2,'method':'tools/list'}).json()['result']['tools']
+    assert {'business_list','business_tools_list','business_skill_read'}<={t['name'] for t in listed}
+
+
+def test_hosted_runtime_cannot_silently_store_memory_on_ephemeral_disk(monkeypatch,tmp_path):
+    monkeypatch.setenv('VERCEL','1')
+    store=si.Store({'target':lambda:(None,None),'directory':lambda:tmp_path})
+    with pytest.raises(HTTPException) as error:store.query('owner@example.test')
+    assert error.value.status_code==503
+    assert not (tmp_path/'shared_intelligence.sqlite3').exists()

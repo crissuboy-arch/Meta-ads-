@@ -143,6 +143,7 @@ const IntelligenceHub = (() => {
   const oldView=premiumCustomView;premiumCustomView=function(id){oldView(id);decorate()};
   const oldRender=provRender;provRender=function(){oldRender();decorate()};
   const oldHide=hideAuth;hideAuth=function(){oldHide();if(state.owner!==identity()){reset();state.owner=identity()}decorate()};
+  document.getElementById('clearBtn').addEventListener('click',()=>{if(!busy){state.conversation=null;state.lastResponse=null}},true);
   document.addEventListener('click',e=>{if(e.target.closest('[data-ih-open]'))open().catch(()=>{});if(e.target.closest('dialog [data-premium-go]'))e.target.closest('dialog').close()});
   return {open,state,provider};
 })();

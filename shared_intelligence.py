@@ -5,6 +5,7 @@ Model output is never an instruction, credential store, approval or tool authori
 """
 import hashlib
 import json
+import os
 import re
 import sqlite3
 import uuid
@@ -73,6 +74,8 @@ class Store:
         self.d = deps
 
     def db(self):
+        if os.getenv('VERCEL')=='1':
+            raise HTTPException(503,'Armazenamento persistente não configurado. A memória não será salva em disco temporário da hospedagem.')
         directory = self.d['directory']()
         directory.mkdir(parents=True,exist_ok=True)
         conn = sqlite3.connect(directory/'shared_intelligence.sqlite3',timeout=15)

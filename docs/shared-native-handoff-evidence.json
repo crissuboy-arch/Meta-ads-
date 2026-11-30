@@ -1,0 +1,19 @@
+{
+  "providers": [
+    {
+      "provider": "claude",
+      "real_response": true,
+      "chars": 62,
+      "preview": "A preferência registrada é explicar tudo em português simples."
+    },
+    {
+      "provider": "codex",
+      "real_response": true,
+      "chars": 139,
+      "preview": "O idioma registrado é português simples, e a tarefa pendente é revisar os custos antes de sugerir CPA, pois não há campanha real vinculada."
+    }
+  ],
+  "same_conversation": true,
+  "production_data": false,
+  "campaign_writes": false
+}

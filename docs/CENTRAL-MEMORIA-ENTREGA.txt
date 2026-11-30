@@ -1,0 +1,81 @@
+OFENSIVA CRIATIVA — MEMÓRIA COMPARTILHADA
+30/11/2026. Implementação própria, sem código ou dependência Runelay.
+
+COMO USAR
+1. Central de IA ou Equipa de Agentes → Memória e contexto compartilhado.
+2. Adicionar negócio; vincular os produtos existentes desse negócio.
+3. Salvar público, estratégia, decisão, preferência ou tarefa na Memória.
+4. Contexto e ferramentas: escolher produto e até duas skills. A consulta Meta
+   exige autorização do negócio, produto vinculado e perfil autorizado.
+5. Conversas: iniciar ou retomar. Trocar a IA pelo seletor existente preserva
+   a conversa selecionada. Novo chat inicia uma conversa independente.
+6. Compartilhar conclusão: revisar a resposta concluída antes de disponibilizar
+   aos outros especialistas. Respostas incompletas não viram conclusões.
+
+ENTREGUE
+- Nove especialistas existentes, sem duplicação; mentor legado preservado.
+- Memória e conversas persistentes por proprietário e negócio, com versões.
+- Produtos e CPA sustentável reutilizam o cadastro e calculadora existentes.
+- Onze competências por perfil; carregamento de até duas sob demanda.
+- Claude/Codex locais, modelos hospedados e APIs próprias já configuradas.
+- Ferramentas business_list, business_tools_list, business_memory_search,
+  business_skill_read e business_context_read no MCP pessoal existente.
+- Apenas leitura; nenhum agente ganhou permissão para alterar campanhas.
+- Credenciais não entram na memória. IDs de outros proprietários/negócios
+  são rejeitados. Compartilhamento é entre os agentes/provedores do mesmo
+  proprietário; não foram criados convites ou organizações com vários membros.
+
+PERSISTÊNCIA E LIMITES
+Supabase configurado: tabela ad_drafts existente, namespace
+__shared_intelligence_v1, filtros de proprietário e negócio, INSERT sem upsert.
+Sem migração, alteração de RLS ou banco novo. Falha remota não cai silenciosamente
+em arquivo local. Na Vercel sem armazenamento configurado, a memória recusa salvar
+em disco efêmero. No modo local, usa SQLite no diretório de dados existente.
+
+Até seis notas relevantes entre as cem versões recentes; até mil caracteres
+por nota no prompt. Até 14 mensagens da janela recente, com limite por trecho;
+o histórico completo permanece salvo e pode ser paginado. Decisões de trabalhos
+longos devem ser promovidas à memória. Não existe migração das conversas privadas
+internas do ChatGPT/Claude nem transferência dos pensamentos internos dos modelos.
+OpenCode permanece fora desta jornada até homologação. Biblioteca de skills
+existente é reutilizada; a orientação financeira é original.
+
+TESTES DIRECIONADOS
+16 verificações Python aprovadas (inclui regressões de contexto anteriores,
+isolamento, persistência, retomada, tarefas, skills, execuções duplicadas,
+falha de armazenamento e transporte HTTP MCP). Quatro testes JS aprovados:
+chat legado, mesma conversa, ponte Tauri e troca de conta/novo chat.
+Frontend validado: sintaxe, IDs únicos e fonte incorporada correspondente.
+
+Duas respostas REAIS curtas, sem dados de clientes ou campanhas:
+Claude: A preferência registrada é explicar tudo em português simples.
+Codex: O idioma registrado é português simples, e a tarefa pendente é revisar
+os custos antes de sugerir CPA, pois não há campanha real vinculada.
+Evidência: shared-native-handoff-evidence.json. O teste não precisa ser repetido
+sem mudança no adaptador, para não consumir recursos do fornecedor.
+
+Teste legado stdio por SDK: não coletado neste Python, pois mcp.client não está
+instalado. Não foi tratado como aprovado. O novo transporte HTTP foi testado
+pelo endpoint existente com identidades de teste. Nenhuma dependência nova.
+
+LICENÇA
+Referência: https://github.com/runelay/runelay/blob/main/README.md
+Licença: https://github.com/runelay/runelay/blob/main/LICENSE
+FSL-1.1-MIT restringe uso comercial concorrente e contém licença futura;
+não foi tratada como MIT imediata. Somente README/licença foram consultados.
+Não houve cópia de código, instalação do Runelay ou importação de arquivos
+privados dos provedores. A implementação foi feita sobre nosso Python/MCP.
+
+PRESERVAÇÃO
+Nenhuma alteração em pagamentos, Hubla, Hotmart, Cakto, Umami, campanhas reais,
+credenciais, esquema Supabase ou configuração da Vercel. Não foi criado instalador.
+Prévia isolada: http://127.0.0.1:8841/ (memória real, sem credenciais de produção).
+Na prévia de navegador não existe ponte Tauri; falhas de IA não são simuladas.
+
+CHECKPOINT
+Antes da implementação: checkpoint/antes-memoria-compartilhada-20261130 → a01b111.
+Etapa principal: e87d776. Ajustes finais registrados em commit posterior.
+Publicação autorizada pelo proprietário após a prévia. Registrar deployment
+anterior e candidata no arquivo de release antes da promoção.
+Rollback: promover novamente o deployment anterior do MESMO projeto, sem apagar
+registros de memória nem redefinir o banco ou a branch inteira.
