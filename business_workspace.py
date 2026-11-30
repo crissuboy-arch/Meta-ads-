@@ -199,5 +199,6 @@ def register(app, deps):
         return context(request.state.user_email,body)
 
     deps['context']=context
+    deps['product']=get_product
 
 

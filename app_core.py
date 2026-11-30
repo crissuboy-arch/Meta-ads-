@@ -670,13 +670,13 @@ def _sb_target():
     return (url, key) if url and key else (None, None)
 
 
-def _sb_req(method, table, params=None, payload=None):
+def _sb_req(method, table, params=None, payload=None, prefer=None):
     url, key = _sb_target()
     if not url or _requests is None:
         raise RuntimeError("supabase_unavailable")
     headers = {"apikey": key, "Authorization": f"Bearer {key}",
                "Content-Type": "application/json",
-               "Prefer": "resolution=merge-duplicates,return=minimal"}
+               "Prefer": prefer or "resolution=merge-duplicates,return=minimal"}
     resp = _requests.request(method, f"{url}/rest/v1/{table}", params=params,
                              json=payload, headers=headers, timeout=15)
     resp.raise_for_status()
@@ -1515,6 +1515,7 @@ def _mcp_listing(kind):
 
 
 _ADS_MCP = {"tools": [], "call": None}  # preenchido por ads_connect.register
+_BUSINESS_MCP = {"tools": [], "call": None}
 
 
 _AGENT_CONTEXT_CACHE = {}
@@ -1539,6 +1540,8 @@ def _agent_read_context(module_id, email, preset="today"):
 
 
 def _mcp_tool_call(name, args, email=None):
+    if _BUSINESS_MCP["call"] and any(t["name"] == name for t in _BUSINESS_MCP["tools"]):
+        return _BUSINESS_MCP["call"](email, name, args or {})
     if _ADS_MCP["call"] and any(t["name"] == name for t in _ADS_MCP["tools"]):
         return _ADS_MCP["call"](email, name, args)
     if name in ("list_commands", "list_specialists"):
@@ -1589,7 +1592,7 @@ def _mcp_rpc_one(msg, email=None):
     if method == "ping":
         return _rpc_ok(mid, {})
     if method == "tools/list":
-        return _rpc_ok(mid, {"tools": _MCP_TOOLS + _ADS_MCP["tools"]})
+        return _rpc_ok(mid, {"tools": _MCP_TOOLS + _ADS_MCP["tools"] + _BUSINESS_MCP["tools"]})
     if method == "tools/call":
         res = _mcp_tool_call(str(params.get("name") or ""), params.get("arguments"), email)
         return _rpc_ok(mid, res) if res is not None else _rpc_err(mid, -32602, "Unknown tool")
@@ -1855,7 +1858,7 @@ def create_app():
                         "/api/webhooks/", "/api/ads/meta/callback", "/api/ads/cron")
     _PROTECTED_PREFIXES = ("/api/chat", "/api/models", "/api/tracking/",
                            "/api/sales", "/api/package", "/api/mcp", "/api/ads",
-                           "/api/library", "/api/providers", "/api/workspace", "/api/analytics/")
+                           "/api/library", "/api/providers", "/api/workspace", "/api/analytics/", "/api/intelligence/")
 
     @app.middleware("http")
     async def _auth_gate(request, call_next):
@@ -3043,4 +3046,62 @@ def create_app():
                 continue
         return {"ok": False, "error": last_err}
 
-    return _strip_vercel_prefix(app)
+    # Shared context is additive: existing chat, provider and approval routes remain intact.
+    import shared_intelligence
+
+    def hub_hosted(model, messages):
+        return _sse_stream(_targets_for(model or default_model_id), messages, lang="pt")
+
+    def hub_byok(email, messages):
+        chain = _prov_chain(email, "text")
+        if not chain:
+            raise HTTPException(400, "Configure sua API na Central de IA.")
+        prompt = "\n\n".join(m["role"]+": "+m["content"] for m in messages)
+        for provider, cred, row_id in chain:
+            try:
+                answer = _prov_text(provider, cred["key"], cred["model"], prompt)
+                if not answer.strip():continue
+                _prov_mark_used(row_id)
+                return provider, answer
+            except Exception:
+                continue
+        raise HTTPException(502, "Nenhuma API configurada respondeu.")
+
+    hub = shared_intelligence.register(app, {**workspace, "prompt": _compose_module_system,
+        "skill": lambda name: _mcp_content()["skills"].get(name, {}).get("body", "Skill indisponível nesta instalação."),
+        "hosted": hub_hosted, "byok": hub_byok})
+    app.state.intelligence_hub = hub
+    _BUSINESS_MCP["tools"] = [
+        {"name": name, "description": description,
+         "inputSchema": {"type": "object", "properties": {
+             "business_id": {"type": "string"}, "agent": {"type": "string", "enum": list(shared_intelligence.AGENTS)},
+             "query": {"type": "string"}, "skill": {"type": "string"}, "product_id": {"type": "string"},
+             "include_live": {"type": "boolean"}},
+             "required": [] if name == "business_list" else ["business_id", "agent"], "additionalProperties": False}}
+        for name, description in [
+            ("business_list", "List only this authenticated owner's authorized businesses; no credentials."),
+            ("business_tools_list", "List the business-scoped read-only tools available to the selected specialist."),
+            ("business_memory_search", "Search authorized business memory, read-only. No credentials or campaign writes."),
+            ("business_skill_read", "Load one enabled skill for this specialist on demand."),
+            ("business_context_read", "Read selected product context; live Meta data requires business consent, role and bound product. Never writes.")]]
+
+    def business_mcp_call(email, name, args):
+        try:
+            if name == "business_list":
+                return _mcp_text(json.dumps([{"id":b["id"],"name":hub.business(email,b["id"])["data"]["name"]}
+                    for b in hub.store.query(email,kind="business",limit=100)],ensure_ascii=False))
+            bid, agent = args.get("business_id"), args.get("agent")
+            hub.business(email, bid);hub.agent(agent)
+            if name == "business_skill_read":result = hub.skill(email,bid,agent,args.get("skill"))
+            elif name == "business_tools_list":result = hub.tools(email,bid,agent)
+            else:
+                result = hub.context(email,bid,agent,shared_intelligence.text(args.get("query", ""),3000),
+                                     args.get("product_id") if name == "business_context_read" else None,
+                                     args.get("include_live") is True if name == "business_context_read" else False)
+            return _mcp_text(json.dumps(result, ensure_ascii=False))
+        except HTTPException as exc:
+            return _mcp_text(str(exc.detail), True)
+    _BUSINESS_MCP["call"] = business_mcp_call
+    wrapped = _strip_vercel_prefix(app)
+    wrapped.state = app.state
+    return wrapped
