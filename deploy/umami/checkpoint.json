@@ -1,0 +1,14 @@
+{
+  "project": "ofensiva-trafego-ia-vendas",
+  "project_id": "prj_uDUcGUFlXDXt5SPC0KsQzLxwStMV",
+  "previous_deployment": "dpl_EXESYy6wZsztJGjyJnNi8qTxzoLC",
+  "previous_url": "ofensiva-trafego-ia-vendas-26da29f0m-crissuboy-9102s-projects.vercel.app",
+  "domain": "trafego.ofensivacriativa.com",
+  "files": {
+    "app.js": "6fad6f9f6a5a2d72b0c27daed7298bcf77dc51080dbe508f7d2eb3781a1da7d9",
+    "index.html": "8518133c94eccc8d4ec45b51160259271b1c42b2e71527603f71f44361a7a4fe",
+    "style.css": "4f77ad8be494acd0f114f6bdfd7dedead5e5f2f2cf9b06d8e4e74a0e55478057",
+    "assets\\icon.webp": "54d32c1751ba392776e6fa6076cb5fc3d4c9fcd3f3041605130cc9ee45ad2da2",
+    "assets\\logo.webp": "a242aba2d17d18bb2ea5959886145b0721bc59984102b47c9f46a36ee821873f"
+  }
+}

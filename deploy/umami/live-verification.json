@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "deployment": "dpl_HpqrfHWmpsneCuXXAoBentYNp3BL",
+  "domain": "trafego.ofensivacriativa.com",
+  "files": {
+    "index.html": {
+      "status": 200,
+      "sha256": "ebba347887ee705ef094d34cff52fc7fa0360cb0407830c2e080b9887290c58e"
+    },
+    "app.js": {
+      "status": 200,
+      "sha256": "6fad6f9f6a5a2d72b0c27daed7298bcf77dc51080dbe508f7d2eb3781a1da7d9"
+    },
+    "style.css": {
+      "status": 200,
+      "sha256": "4f77ad8be494acd0f114f6bdfd7dedead5e5f2f2cf9b06d8e4e74a0e55478057"
+    },
+    "assets/icon.webp": {
+      "status": 200,
+      "sha256": "54d32c1751ba392776e6fa6076cb5fc3d4c9fcd3f3041605130cc9ee45ad2da2"
+    },
+    "assets/logo.webp": {
+      "status": 200,
+      "sha256": "a242aba2d17d18bb2ea5959886145b0721bc59984102b47c9f46a36ee821873f"
+    },
+    "sales-analytics.js": {
+      "status": 200,
+      "sha256": "effb2253004dfee38a88d504a9ff2a85f518230f497689f75d24917215c1313c"
+    },
+    "privacidade.html": {
+      "status": 200,
+      "sha256": "855446f413af66138fdd85d422b5c9a1fd23b0fbc4836327554d9a8ea4dd81cc"
+    }
+  }
+}

@@ -1855,7 +1855,7 @@ def create_app():
                         "/api/webhooks/", "/api/ads/meta/callback", "/api/ads/cron")
     _PROTECTED_PREFIXES = ("/api/chat", "/api/models", "/api/tracking/",
                            "/api/sales", "/api/package", "/api/mcp", "/api/ads",
-                           "/api/library", "/api/providers", "/api/workspace")
+                           "/api/library", "/api/providers", "/api/workspace", "/api/analytics/")
 
     @app.middleware("http")
     async def _auth_gate(request, call_next):
@@ -2028,6 +2028,9 @@ def create_app():
     workspace = {"sb": _sb_req, "target": _sb_target, "directory": _trk_data_dir,
                  "mcp": _mcp_tool_call}
     business_workspace.register(app, workspace)
+
+    import umami_integration
+    umami_integration.register(app)
 
     @app.get("/")
     def index():

@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guia Umami · Sites, eventos e UTMs</title><style>
+:root{color-scheme:dark}body{margin:0;background:#0B1120;color:#F1F5F9;font:16px/1.65 'Segoe UI',sans-serif}main{max-width:920px;margin:auto;padding:48px 24px}h1{line-height:1.15;font-size:36px}h2{color:#D6B46A;margin-top:40px}h3{font-size:18px}a{color:#8bb8ff}small,.muted{color:#93A4BC}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#172235;border:1px solid #28364B;border-radius:8px;padding:20px;font:13px/1.7 Consolas,monospace}table{border-collapse:collapse;width:100%}th,td{padding:10px;text-align:left;border-bottom:1px solid #28364B}button{padding:12px 18px;background:#D6B46A;border:0;border-radius:6px;font-weight:bold;cursor:pointer}li{margin:9px 0}.notice{border-left:3px solid #D6B46A;padding:12px 18px;background:#172235}@media print{:root{color-scheme:light}body{background:white;color:#172235}h2{color:#1044AC}pre,.notice{background:#f2f5f9;color:#172235}button{display:none}a{color:#1044AC}main{padding:0}h2,h3{break-after:avoid}pre,table{break-inside:avoid}}</style></head><body><main>
+<small>OFENSIVA CRIATIVA TRÁFEGO IA · GUIA DE OPERAÇÃO · 30/11/2026</small>
+<h1>Suas páginas e campanhas<br>no mesmo painel de visitas</h1>
+<p>Painel: <a href="https://umami.ofensivacriativa.com/login">umami.ofensivacriativa.com/login</a><br>Usuário: <strong>admin</strong>. Use a senha que você definiu no terminal. Nunca envie senhas por mensagens.</p>
+<button onclick="window.print()">Imprimir ou salvar em PDF</button>
+<h2>1. O que já está pronto</h2>
+<p>A página <a href="https://trafego.ofensivacriativa.com/">trafego.ofensivacriativa.com</a> já envia visitas, origem de referência, UTMs e o evento <code>clique_compra</code>. Selecione <strong>Ofensiva - Pagina de vendas</strong> no painel para consultar os resultados.</p>
+<p>Foram confirmados uma visita e um clique de homologação com a campanha <code>validacao_20261130</code>. Separe essa campanha ao avaliar os dados comerciais. Não são clientes nem vendas.</p>
+<div class="notice">As compras continuam desativadas. Clique de compra mede interesse; não confirma pagamento. Pixel, CAPI, checkout e integrações financeiras não foram modificados.</div>
+<h2>2. Adicionar uma nova página, produto ou site</h2>
+<ol><li>Entre no painel e abra <strong>Settings/Configurações → Websites/Sites → Add website/Adicionar site</strong>. Os nomes dependem do idioma escolhido.</li><li>Informe um nome fácil de reconhecer, por exemplo <strong>Agência · Cliente A</strong> ou <strong>Produto · Curso de Tráfego</strong>, e o domínio real, sem caminho de página.</li><li>Mantenha o compartilhamento público desativado. Cada site deve ter seu próprio <strong>Website ID</strong>.</li><li>Abra o site cadastrado, localize o código de rastreamento e copie-o. No editor da página, cole uma única vez na área de código do cabeçalho, antes de <code>&lt;/head&gt;</code>. Em WordPress, use o recurso de código do tema ou um gerenciador de scripts já confiável; em outro construtor, use sua área de scripts.</li><li>Publique a alteração somente nesse site e abra uma visita de teste. Confira os resultados selecionando o site correto no Umami.</li></ol>
+<p><strong>Regra prática:</strong> use um cadastro por domínio para acompanhar o funil completo por caminhos. Produtos em caminhos diferentes do mesmo domínio podem ser separados por páginas e UTMs. Domínios diferentes devem ser cadastrados separadamente. Não instale dois trackers na mesma página.</p>
+<p>Modelo para o responsável pelo site. Substitua o ID e os domínios; não use literalmente os exemplos:</p><pre>&lt;script defer src=&quot;https://umami.ofensivacriativa.com/script.js&quot;
+  data-website-id=&quot;COLE_O_ID_DESTE_SITE&quot;
+  data-domains=&quot;exemplo.com,www.exemplo.com&quot;
+  data-do-not-track=&quot;true&quot;
+  data-exclude-hash=&quot;true&quot;&gt;&lt;/script&gt;</pre>
+<p>Esse código é o tracker padrão do Umami. Ele mede URLs e suas consultas; nunca coloque e-mails, senhas ou dados de clientes nas URLs ou UTMs. Para páginas com parâmetros sensíveis, peça uma configuração com lista permitida, como a aplicada na página da Ofensiva. Não reutilize <code>sales-analytics.js</code> em outro domínio: ele é restrito ao site de vendas atual.</p>
+<h2>3. Criar links com UTMs</h2>
+<table><tr><th>Campo</th><th>Para que serve</th><th>Exemplo</th></tr><tr><td>utm_source</td><td>Origem ou plataforma</td><td>instagram, facebook, newsletter</td></tr><tr><td>utm_medium</td><td>Tipo de tráfego</td><td>cpc, social, email</td></tr><tr><td>utm_campaign</td><td>Campanha ou lançamento</td><td>curso_trafego_lancamento</td></tr><tr><td>utm_content</td><td>Criativo ou botão</td><td>video_01, bio</td></tr><tr><td>utm_term</td><td>Termo ou segmentação opcional</td><td>publico_interesses</td></tr><tr><td>utm_id</td><td>Identificador opcional da campanha</td><td>lancamento_2026_12</td></tr></table>
+<p>Link de exemplo para um anúncio, com nomes consistentes em minúsculas:</p><pre>https://trafego.ofensivacriativa.com/?utm_source=instagram&amp;utm_medium=cpc&amp;utm_campaign=curso_trafego_lancamento&amp;utm_content=video_01</pre>
+<p>Se o link já contém <code>?</code>, acrescente os novos parâmetros com <code>&amp;</code>. Não apague parâmetros de integrações existentes. Use um gerador de UTMs para codificar espaços e caracteres corretamente. Não use UTMs em links internos do mesmo funil; isso pode confundir a origem. Não edite anúncios reais sem sua revisão e aprovação.</p>
+<h2>4. Medir botões e eventos</h2>
+<p>O cadastro do site sozinho não configura os botões. Na página da Ofensiva isso já foi feito. Para outro site, peça ao responsável que marque os botões existentes e acrescente um listener independente, preservando links, handlers e integrações.</p>
+<table><tr><th>Evento</th><th>O que representa</th></tr><tr><td>clique_compra</td><td>Clique em botão de compra, sem confirmação de pagamento</td></tr><tr><td>clique_whatsapp</td><td>Clique no contato, sem afirmar que uma conversa começou</td></tr><tr><td>download_material</td><td>Clique de download; só confirme entrega se houver evidência real</td></tr></table>
+<p>Exemplo técnico para adaptar ao botão real. O trecho <code>...</code> representa os atributos originais, que devem ser preservados; não cole uma âncora nova sobre o checkout:</p><pre>&lt;!-- Acrescente apenas este atributo ao botão que já existe: --&gt;
+&lt;a ... data-medicao-compra=&quot;hero&quot;&gt;Comprar&lt;/a&gt;
+
+&lt;!-- Instale este listener uma única vez, após o tracker: --&gt;
+&lt;script&gt;
+document.addEventListener(&#x27;click&#x27;, function (event) {
+  const botao = event.target.closest(&#x27;[data-medicao-compra]&#x27;);
+  if (!botao || !window.umami || navigator.globalPrivacyControl === true) return;
+  window.umami.track(&#x27;clique_compra&#x27;, {
+    botao: botao.getAttribute(&#x27;data-medicao-compra&#x27;),
+    desativado: botao.getAttribute(&#x27;aria-disabled&#x27;) === &#x27;true&#x27; || botao.disabled === true
+  });
+});
+&lt;/script&gt;</pre>
+<p>Use nomes de botão estáveis, como <code>hero</code>, <code>oferta</code> e <code>rodape</code>. Não envie nome, e-mail, telefone, valor de pagamento ou informações de clientes. O listener não deve usar <code>preventDefault</code>, mudar a URL ou criar uma transação. Se o site já possui eventos, ajuste a configuração existente para não duplicar a contagem.</p>
+<p>Eventos de pagamento confirmado, reembolso e receita devem continuar vindo das integrações oficiais existentes. Não transforme <code>clique_compra</code> em <code>Purchase</code> no Pixel ou na CAPI.</p>
+<h2>5. Confirmar se está funcionando</h2>
+<ol><li>Abra a página com UTMs de teste, por exemplo <code>utm_source=teste&amp;utm_medium=homologacao&amp;utm_campaign=validacao_produto</code>.</li><li>No Umami, selecione o site e período corretos. Consulte Visão geral, Páginas, Referências/Referrers, Campanhas/UTMs e Eventos.</li><li>Confira o evento após um único clique em botão seguro. Não conclua uma compra real para testar o Umami.</li><li>Se não houver dados, confira o domínio, Website ID, instalação única e bloqueadores de conteúdo. Do Not Track e Global Privacy Control impedem a coleta da página da Ofensiva. O tracker padrão de outros sites respeita Do Not Track quando configurado; GPC também deve ser tratado na integração desses sites.</li></ol>
+<p>A origem pode ficar vazia em visitas diretas, aplicativos ou navegadores que removem a referência. Umami e Meta podem apresentar números diferentes por bloqueio, consentimento, critérios de sessão e janelas de atribuição.</p>
+<h2>6. Privacidade e acesso da agência</h2>
+<ul><li>Todos os relatórios permanecem privados. Cadastro público e links de compartilhamento estão bloqueados nesta instalação.</li><li>Não compartilhe a conta <code>admin</code> com clientes. Para acesso de outras pessoas, crie usuários com as permissões necessárias usando a área administrativa.</li><li>Ative a autenticação em dois fatores na conta administrativa, se desejar a proteção adicional disponível no Umami. Essa etapa é pessoal e não foi ativada automaticamente.</li><li>Atualize o aviso de privacidade de cada novo site para refletir sua medição real. A instalação técnica, sozinha, não comprova cumprimento de todas as obrigações legais.</li></ul>
+<p class="muted">Registro técnico e rollback: docs/umami-ativacao-20261130.md no repositório. A reversão da página mantém o deployment anterior e não apaga os relatórios do Umami. Nenhuma alteração no aplicativo principal foi publicada nesta entrega.</p>
+</main></body></html>
