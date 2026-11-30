@@ -79,3 +79,17 @@ Publicação autorizada pelo proprietário após a prévia. Registrar deployment
 anterior e candidata no arquivo de release antes da promoção.
 Rollback: promover novamente o deployment anterior do MESMO projeto, sem apagar
 registros de memória nem redefinir o banco ou a branch inteira.
+
+PUBLICADO — 30/11/2026
+Deployment: dpl_BFtNSgv7T2eWoAgwGzMQJjKSg651
+Commit funcional: f80359bf207a36ed32946f755192c614085f95bc
+https://app.ofensivacriativa.com
+https://meta-ads-unmc.vercel.app
+Build READY; candidata testada antes da promoção. Ambos os domínios responderam
+200 na interface e saúde; a memória respondeu 401 sem sessão, como esperado.
+HTML público idêntico à fonte testada (SHA-256 no release JSON).
+Rollback preservado: dpl_ELD7fn4WrALdRGYLQC9BnG76BvmQ
+URL anterior: meta-ads-unmc-n9db0hvtn-crissuboy-9102s-projects.vercel.app
+Nenhuma variável de ambiente foi criada ou alterada. Não houve merge na main.
+A escrita autenticada no Supabase em produção não foi executada nesta entrega;
+a validação de persistência e isolamento foi feita nos testes locais.

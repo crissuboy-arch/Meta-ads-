@@ -1,0 +1,50 @@
+{
+  "project_id": "prj_N2CV7AqnvJ43aN1CPYDA8CABy1mM",
+  "project": "meta-ads-unmc",
+  "team": "crissuboy-9102s-projects",
+  "previous_deployment": "dpl_ELD7fn4WrALdRGYLQC9BnG76BvmQ",
+  "previous_url": "meta-ads-unmc-n9db0hvtn-crissuboy-9102s-projects.vercel.app",
+  "previous_commit": "63cb8081a7f5833abe09b3b998651ada691af45c",
+  "candidate": "dpl_BFtNSgv7T2eWoAgwGzMQJjKSg651",
+  "candidate_url": "meta-ads-unmc-klqw5usyi-crissuboy-9102s-projects.vercel.app",
+  "commit": "f80359bf207a36ed32946f755192c614085f95bc",
+  "env_changed": false,
+  "domains": [
+    "app.ofensivacriativa.com",
+    "meta-ads-unmc.vercel.app"
+  ],
+  "status": "promoted",
+  "post_deploy": [
+    {
+      "host": "https://app.ofensivacriativa.com",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "host": "https://app.ofensivacriativa.com",
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "host": "https://app.ofensivacriativa.com",
+      "path": "/api/intelligence/businesses",
+      "status": 401
+    },
+    {
+      "host": "https://meta-ads-unmc.vercel.app",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "host": "https://meta-ads-unmc.vercel.app",
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "host": "https://meta-ads-unmc.vercel.app",
+      "path": "/api/intelligence/businesses",
+      "status": 401
+    }
+  ],
+  "ui_sha256": "8f859d3474e78b2c08a0714e366b1abc0f5498b015db235a8709250c7f050795"
+}

@@ -19,3 +19,6 @@ src-tauri/Cargo.lock
 src-tauri/runtime/
 build/
 *.spec
+
+# Local Vercel project metadata; never commit deployment credentials
+.vercel/
